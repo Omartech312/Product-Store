@@ -407,15 +407,12 @@ function ProductDescription(product: DisplayDetailsProp){
             event.preventDefault();  
             product.onDisplayDetails();
         }}>
-            
-            <div className={styles.productWindow}>
-                <div className={styles.productWindowRelative}>
-                    <button className={styles.closeProductWindow} onClick={product.onDisplayDetails}>X</button>
-                    <h1 className={styles.prodWindowTitle}>{product.name}</h1>
-                    <img className={styles.prodWindowImage} src={product.image}></img>
-                    <div className={styles.prodWindowDescription}>
-                        {product.description}
-                    </div>
+            <div className={styles.productWindowRelative}>
+                <button className={styles.closeProductWindow} onClick={product.onDisplayDetails} aria-label="Close product details" autoFocus>X</button>
+                <h2 id={`product-titl-${product.id}`} className={styles.prodWindowTitle}>{product.name}</h2>
+                <div className={styles.productDetailsLayout}>
+                    <img className={styles.prodWindowImage} src={product.image} alt={product.name} />
+                    <p className={styles.prodWindowDescription}>{product.description}</p>
                 </div>
             </div>
         </dialog>

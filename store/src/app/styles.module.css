@@ -86,7 +86,6 @@
     font-weight: 700;
     color: var(--foreground);
     margin: 24px 0;
-    left: 50px;
 }
 
 .prodHeader{
@@ -266,7 +265,6 @@
     border-top: 3px solid var(--gold);
     border-radius: 16px;
     box-shadow: 0 24px 70px rgba(23, 43, 58, 0.25);
-    z-index: 100;
 }
 
 .productWindow::backdrop{
@@ -304,44 +302,81 @@
     outline-offset: 3px;
 }
 
-.addProdMessage{
-    font-size: 1.5em;
-    color: white;
+.closeProductWindow{
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background-color: var(--surface);
+    color: var(--foreground);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
 }
 
-.closeProductWindow{
-    color: red;
-    position: absolute;
-    right: 1.8%;
-    cursor: pointer;
-    font-size: 1.5em;
+.closeProductWindow:hover{
+    background-color: var(--primary-soft);
+    border-color: var(--primary);
+}
+
+.closeProductWindow:focus-visible{
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
 }
 
 .prodWindowTitle{
-    font-size: 2.2em;
-    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    text-shadow: 1px 1px black;
-    color: white;
+    margin: 0 0 24px;
+    color: var(--foreground);
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.productDetailsLayout{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 32px;
 }
 
 .prodWindowImage{
-    height: 50%;
-    border: 2px double black;
-    position: absolute;
-    left: 3%;
-    top: 15%;
-    border-radius: 50px;
-    max-width: 50%;
-    max-height: 50%;
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    border-radius: 12px;
 }
 
 .prodWindowDescription{
-    position: absolute;
-    right: 4%;
-    font-size: 1.2em;
-    top: 18%;
-    width: 50%;
-    text-align: center;
+    margin: 0;
+    color: #475569;
+    font-size: 1rem;
+    line-height: 1.7;
+    text-align: left;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+@media (max-width: 600px) {
+    .productDetailsLayout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .productWindowRelative {
+        padding: 60px 20px 24px;
+    }
+
+    .prodWindowImage {
+        height: 200px;
+    }
 }
 
 .annouceMessage{
