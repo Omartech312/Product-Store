@@ -175,7 +175,7 @@ export function Card(prop: CardProps){
                 <input value={counter} onChange={(event) => modify(event.currentTarget)} className={`${styles.cardInput}`} placeholder="0"></input>
                 <button onClick={increment} className={styles.cardButtonsPlus}> + </button>
             </div>
-            <button >Add to Card</button>
+            <button className={styles.cardSubmitButton}>Add to Card</button>
             {display ? <ProductDescription id={prop.id} name={prop.name} priceCents={prop.priceCents} description={prop.description} image={prop.image} onDisplayDetails={swapDisplay} /> : <button onClick={swapDisplay} className={styles.productWindowExpand}><img src="./images/expand.webp"></img></button>}
         </div>
     );
