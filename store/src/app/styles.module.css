@@ -148,114 +148,7 @@
     border-color: var(--primary);
 }
 
-/*New Product Section*/
-.newProdInputsArea{
-    text-align: center;
-    border: 1px solid white;
-    padding: 10px;
-    background-color: rgb(54, 54, 54);
-    opacity: .7;
-}
-
-.newProdInputs{
-    border: 1px double white;
-    border-radius: 3px;
-    padding: 5px;
-    margin: 3px;
-    
-}
-
-.newProdButton{
-    border: 2px double skyblue;
-    border-radius: 10px;
-    padding: 5px;
-}
-
-/*Page Header*/
-.pageHeader{
-    width: 100%;
-    min-height: 80px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 16px clamp(16px, 4vw, 48px);
-    margin-bottom: 28px;
-    background-color: var(--surface);
-    border-bottom: 2px solid var(--gold);
-}
-
-.storeImage{
-    width: 45px;
-    height: 45px;
-    object-fit: cover;
-    border-radius: 50%;
-    flex-shrink: 0;
-}
-
-.storeName{
-    margin: 0;
-    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--gold-text);
-}
-
-.pageHeaderNav{
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-left: auto;
-}
-
-.navButtons{
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 45px;
-    padding: 10px 16px;
-    
-    border-radius: 8px;
-    color: var(--primary);
-    font-size: .95rem;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-
-    transition: background-color 150ms ease, color 150ms ease;
-}
-
-.navButtons:hover{
-    background-color: var(--primary-soft);
-    color: var(--primary-hover);
-}
-
-.navButtons:focus-visible{
-    outline: 3px solid var(--primary);
-    outline-offset: 3px;
-}
-
-@media (max-width: 600px){
-    .pageHeader{
-        flex-wrap: wrap;
-    }
-
-    .pageHeaderNav{
-        width: 100%;
-        margin-left: 0;
-    }
-
-    .navButtons{
-        flex: 1;
-    }
-}
-
-.addProdMessage {
-    margin-top: 12px;
-    font-size: 1rem;
-    color: inherit;
-}
-
+/* Product Related functionalities: Details, Edition and Removal*/
 .productWindow{
     position: fixed;
     inset: 0;
@@ -385,34 +278,6 @@
     }
 }
 
-.annouceMessage{
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 10;
-    text-align: center;
-    font-size: 2em;
-    background-color: rgba(205, 204, 200, 0.9);
-    border-radius: 10px;
-    animation: notificationFade 3s ease forwards;
-}
-
-.positive{
-    color: #26C1F4;
-}
-
-.negative{
-    color: rgb(251, 59, 59);
-}
-
-@keyframes notificationFade {
-    0%   { opacity: 0; }
-    15%  { opacity: 1; }
-    80%  { opacity: 1; }
-    100% { opacity: 0; }
-}
-
 .editWindow{
     background-color: rgba(205, 204, 200, 0.9);
     text-align: center;
@@ -466,6 +331,142 @@
 .editImage{
     height: 100px;
     text-align: center;
+}
+
+/*New Product Section*/
+.newProdInputsArea{
+    text-align: center;
+    border: 1px solid white;
+    padding: 10px;
+    background-color: rgb(54, 54, 54);
+    opacity: .7;
+}
+
+.newProdInputs{
+    border: 1px double white;
+    border-radius: 3px;
+    padding: 5px;
+    margin: 3px;
+    
+}
+
+.newProdButton{
+    border: 2px double skyblue;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+/*Page Header*/
+.pageHeader{
+    width: 100%;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px clamp(16px, 4vw, 48px);
+    margin-bottom: 28px;
+    background-color: var(--surface);
+    border-bottom: 2px solid var(--gold);
+}
+
+.storeImage{
+    width: 45px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.storeName{
+    margin: 0;
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--gold-text);
+}
+
+.pageHeaderNav{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.navButtons{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 45px;
+    padding: 10px 16px;
+    
+    border-radius: 8px;
+    color: var(--primary);
+    font-size: .95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.navButtons:hover{
+    background-color: var(--primary-soft);
+    color: var(--primary-hover);
+}
+
+.navButtons:focus-visible{
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px){
+    .pageHeader{
+        flex-wrap: wrap;
+    }
+
+    .pageHeaderNav{
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .navButtons{
+        flex: 1;
+    }
+}
+
+.addProdMessage {
+    margin-top: 12px;
+    font-size: 1rem;
+    color: inherit;
+}
+
+.annouceMessage{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    text-align: center;
+    font-size: 2em;
+    background-color: rgba(205, 204, 200, 0.9);
+    border-radius: 10px;
+    animation: notificationFade 3s ease forwards;
+}
+
+.positive{
+    color: #26C1F4;
+}
+
+.negative{
+    color: rgb(251, 59, 59);
+}
+
+@keyframes notificationFade {
+    0%   { opacity: 0; }
+    15%  { opacity: 1; }
+    80%  { opacity: 1; }
+    100% { opacity: 0; }
 }
 
 .signWindow{
