@@ -175,7 +175,7 @@ export function Card(prop: CardProps){
                 <input value={counter} onChange={(event) => modify(event.currentTarget)} className={`${styles.cardInput}`} placeholder="0"></input>
                 <button onClick={increment} className={styles.cardButtonsPlus}> + </button>
             </div>
-            <button className={styles.cardSubmitButton}>Add to Card</button>
+            <button className={styles.cardSubmitButton}>Add to Cart</button>
             {display ? <ProductDescription id={prop.id} name={prop.name} priceCents={prop.priceCents} description={prop.description} image={prop.image} onDisplayDetails={swapDisplay} /> : <button onClick={swapDisplay} className={styles.productWindowExpand}><img src="./images/expand.webp"></img></button>}
         </div>
     );
@@ -358,7 +358,7 @@ export function ProductManagement({ products: databaseProducts, }: ProductManage
                     <label htmlFor="prod-search">Search by name:</label>
                     <input id="prod-search" value={nameFilter} type="text" placeholder="Yogurt" onChange={(event) => filterByName(event.currentTarget)}></input>
                 </div>
-                <div className={styles.productDiv}>
+                <div className={styles.productsDiv}>
                     {displayProducts}
                 </div>
             </div>}

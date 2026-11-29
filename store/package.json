@@ -10,10 +10,10 @@
   },
   "dependencies": {
     "better-auth": "^1.7.21",
-    "next": "16.4.2",
+    "next": "^16.4.6",
     "pg": "^8.23.1",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "server-only": "^0.0.1"
   },
   "devDependencies": {
@@ -24,7 +24,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.2",
+    "eslint-config-next": "^16.4.6",
     "postcss": "^8.5.31",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",

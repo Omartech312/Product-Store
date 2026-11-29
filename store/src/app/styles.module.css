@@ -69,7 +69,7 @@
 }
 
 /*Products Section*/
-.productDiv{
+.productsDiv{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 24px;
@@ -94,6 +94,59 @@
     font-size: 1.05rem;
     font-weight: 600;
     color: var(--primary);
+}
+
+.filteringSection{
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 16px;
+    padding: 0 24px;
+}
+
+.filteringSection label{
+    display: inline-block;
+    margin-right: 12px;
+}
+
+.filteringSection input{
+    width: 260px;
+    max-width: 100%;
+    min-height: 42px;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface);
+    color: var(--foreground);
+    font-size: 0.95rem;
+}
+
+.filteringSection input::placeholder{
+    color: #64748b;
+}
+
+.filteringSection input:focus-visible, .filterButton:focus-visible{
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.filterButton{
+    cursor: pointer;
+    min-height: 40px;
+    padding: 8px 16px;
+    margin: 4px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface);
+    color: var(--primary);
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.filterButton:hover{
+    background-color: var(--primary-soft);
+    border-color: var(--primary);
 }
 
 /*New Product Section*/
@@ -196,59 +249,6 @@
     .navButtons{
         flex: 1;
     }
-}
-
-.filteringSection{
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto 16px;
-    padding: 0 24px;
-}
-
-.filteringSection label{
-    display: inline-block;
-    margin-right: 12px;
-}
-
-.filteringSection input{
-    width: 260px;
-    max-width: 100%;
-    min-height: 42px;
-    margin-top: 12px;
-    padding: 10px 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background-color: var(--surface);
-    color: var(--foreground);
-    font-size: 0.95rem;
-}
-
-.filteringSection input::placeholder{
-    color: #64748b;
-}
-
-.filteringSection input:focus-visible, .filterButton:focus-visible{
-    outline: 2px solid var(--primary);
-    outline-offset: 3px;
-}
-
-.filterButton{
-    cursor: pointer;
-    min-height: 40px;
-    padding: 8px 16px;
-    margin: 4px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background-color: var(--surface);
-    color: var(--primary);
-    font-size: 0.95rem;
-    font-weight: 600;
-    transition: background-color 150ms ease, border-color 150ms ease;
-}
-
-.filterButton:hover{
-    background-color: var(--primary-soft);
-    border-color: var(--primary);
 }
 
 .productWindow{
