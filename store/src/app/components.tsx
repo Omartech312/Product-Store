@@ -1,6 +1,7 @@
 "use client";
 import styles from "./styles.module.css";
-import { useState } from 'react';
+// React hooks
+import { useEffect, useRef, useState } from 'react';
 import type { Product } from './products';
 import Link from "next/link";
 import { authClient } from "./lib/auth-client";
@@ -389,17 +390,35 @@ export function Header(prop: SwapindowProp){
 // Component takes a Product object and display's its information, it also contains a callback to close
 // this same compoenent with the X button
 function ProductDescription(product: DisplayDetailsProp){
+    const dialogRef = useRef<HTMLDialogElement>(null);
+
+    useEffect(() => {
+        const dialog = dialogRef.current;
+        if(!dialog) return;
+
+        dialog.showModal();
+
+        return () => dialog.close();
+    }, []);
+
     return(
-    <div className={styles.productWindow}>
-        <div className={styles.productWindowRelative}>
-            <button className={styles.closeProductWindow} onClick={product.onDisplayDetails}>X</button>
-            <h1 className={styles.prodWindowTitle}>{product.name}</h1>
-            <img className={styles.prodWindowImage} src={product.image}></img>
-            <div className={styles.prodWindowDescription}>
-                {product.description}
+        <dialog ref={dialogRef} className={styles.productWindow} aria-labelledby={`product-title-${product.id}`} 
+        onCancel={(event) => {
+            event.preventDefault();  
+            product.onDisplayDetails();
+        }}>
+            
+            <div className={styles.productWindow}>
+                <div className={styles.productWindowRelative}>
+                    <button className={styles.closeProductWindow} onClick={product.onDisplayDetails}>X</button>
+                    <h1 className={styles.prodWindowTitle}>{product.name}</h1>
+                    <img className={styles.prodWindowImage} src={product.image}></img>
+                    <div className={styles.prodWindowDescription}>
+                        {product.description}
+                    </div>
+                </div>
             </div>
-        </div>
-    </div>
+        </dialog>
     );
 }
 
