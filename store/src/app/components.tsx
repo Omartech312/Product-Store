@@ -409,7 +409,7 @@ function ProductDescription(product: DisplayDetailsProp){
         }}>
             <div className={styles.productWindowRelative}>
                 <button className={styles.closeProductWindow} onClick={product.onDisplayDetails} aria-label="Close product details" autoFocus>X</button>
-                <h2 id={`product-titl-${product.id}`} className={styles.prodWindowTitle}>{product.name}</h2>
+                <h2 id={`product-title-${product.id}`} className={styles.prodWindowTitle}>{product.name}</h2>
                 <div className={styles.productDetailsLayout}>
                     <img className={styles.prodWindowImage} src={product.image} alt={product.name} />
                     <p className={styles.prodWindowDescription}>{product.description}</p>
