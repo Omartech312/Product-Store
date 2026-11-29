@@ -176,7 +176,8 @@ export function Card(prop: CardProps){
                 <button onClick={increment} className={styles.cardButtonsPlus}> + </button>
             </div>
             <button className={styles.cardSubmitButton}>Add to Cart</button>
-            {display ? <ProductDescription id={prop.id} name={prop.name} priceCents={prop.priceCents} description={prop.description} image={prop.image} onDisplayDetails={swapDisplay} /> : <button onClick={swapDisplay} className={styles.productWindowExpand}><img src="./images/expand.webp"></img></button>}
+            <button type="button" onClick={swapDisplay} className={styles.productWindowExpand}>View Details</button>
+            {display && (<ProductDescription id={prop.id} name={prop.name} priceCents={prop.priceCents} description={prop.description} image={prop.image} onDisplayDetails={swapDisplay}/>)}
         </div>
     );
 }

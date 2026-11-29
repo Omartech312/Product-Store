@@ -253,29 +253,55 @@
 
 .productWindow{
     position: fixed;
-    height: 80vh;
-    width: 80vw;
-    top: 10%;
-    left: 10%;
-    background-color: rgba(205, 204, 200, 0.9);
-    border: 5px solid rgb(69, 218, 139);
-    border-radius: 20px;
-    z-index: 1;
+    inset: 0;
+    margin: auto;
+    width: min(760px, calc(100% - 32px));
+    max-height: 85dvh;
+    padding: 0;
+    overflow-y: auto;
+
+    background-color: var(--surface);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    border-radius: 16px;
+    box-shadow: 0 24px 70px rgba(23, 43, 58, 0.25);
+    z-index: 100;
+}
+
+.productWindow::backdrop{
+    background-color: rgba(15, 23, 42, 0.55);
 }
 
 .productWindowRelative{
     position: relative;
-    height: 100%;
-    width: 100%;
+    padding: 64px 32px 32px;
 }
 
 .productWindowExpand{
-    width: 20px;
-    position: absolute;
-    top: 1.5%;
-    left: 2%;
-    border: .5px double black;
+    display: block;
+    margin: 2px auto 0;
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background-color: transparent;
+    color: var(--primary);
+
+    font-size: 0.9rem;
+    font-weight: 600;
     cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.productWindowExpand:hover{
+    background-color: var(--primary-soft);
+    border-color: var(--primary);
+}
+
+.productWindowExpand:focus-visible{
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
 }
 
 .addProdMessage{
