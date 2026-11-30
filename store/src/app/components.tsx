@@ -434,23 +434,37 @@ function Notification(prop: NotificationProp & {onDismiss: () => void}){
 }
 
 function EditProduct({product, onSave, onCancel}: EditProductProps){
+    const dialogRef = useRef<HTMLDialogElement>(null);
+
+    useEffect(() => {
+        const dialog = dialogRef.current;
+        if(!dialog) return;
+
+        dialog.showModal();
+
+        return () => dialog.close();
+    }, []);
+
     const [name, setName] = useState(product.name);
-    const [price, setPrice] = useState(product.priceCents);
+    const [price, setPrice] = useState(product.priceCents / 100);
     const [description, setDescription] = useState(product.description);
     const [imageFile, setImageFile] = useState<File | null>(null);
 
     return(
-        <div className={styles.editWindow}>
-            <div className={styles.editParent}>
-                <button className={styles.editButtonExit} type="button" onClick={onCancel}>X</button>
+            <dialog ref={dialogRef} className={styles.editWindow} aria-labelledby="edit-product-title" onCancel={(event) => {
+                event.preventDefault();
+                onCancel();
+            }}>
+                <button className={styles.editButtonExit} type="button" onClick={onCancel} aria-label="Close product editor">X</button>
+                <h2 id="edit-product-title">Edit Product</h2>
+
                 <form onSubmit={async (event) => {
                     event.preventDefault();
-
                     try{
                         await onSave({
                             ...product,
                             name: name.trim(),
-                            priceCents: price,
+                            priceCents: Math.round(price * 100),
                             description: description.trim(),
                             image: imageFile
                         });
@@ -460,9 +474,9 @@ function EditProduct({product, onSave, onCancel}: EditProductProps){
                     }
                 }}>
                     <label className={styles.editLabel}>Name:</label><br/>
-                    <input className={styles.editInput} onChange={(event) => setName(event.currentTarget.value)} value={name} type="text"></input><br />
+                    <input className={styles.editInput} onChange={(event) => setName(event.currentTarget.value)} value={name} type="text" required></input><br />
                     <label className={styles.editLabel}>Price:</label><br/>
-                    <input className={styles.editInput} onChange={(event) => setPrice(Number(event.currentTarget.value))} value={price} type="number"></input><br />
+                    <input className={styles.editInput} onChange={(event) => setPrice(Number(event.currentTarget.value))} value={price} type="number" min="0" step="0.01" required></input><br />
                     <label className={styles.editLabel}>Description:</label><br/>
                     <input className={styles.editInputDes} onChange={(event) => setDescription(event.currentTarget.value)} value={description} type="text"></input><br/>
                     <img className={styles.editImage} src={product.image} alt={product.name} />
@@ -470,7 +484,6 @@ function EditProduct({product, onSave, onCancel}: EditProductProps){
                     <input className={styles.newProdInputs} type="file" accept="image/*" onChange={(event) => setImageFile(event.currentTarget.files?.[0] ?? null)}></input><br></br>
                 <button className={styles.editButton} type="submit">Submit</button>
                 </form>
-            </div>
-        </div>
+        </dialog>
     );
 }

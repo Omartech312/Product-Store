@@ -386,20 +386,24 @@
 
 /*Editing*/
 .editWindow{
-    background-color: rgba(205, 204, 200, 0.9);
-    text-align: center;
-    border-radius: 5px;
-    z-index: 3;
-
     position: fixed;
-    width: 90%;
-    left: 5%;
-    top: 20%
+    inset: 0;
+    margin: auto;
+    width: min(640px, calc(100%-32px));
+    max-height: 85dvh;
+    padding: 56px 24px 24px;
+    overflow-y: auto;
+
+    background-color: var(--surface);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    border-radius: 16px;
+    box-shadow: 0 24px 70px rgba(23, 43, 58, 0.25);
 }
 
-.editParent{
-    position: relative;
-    margin: 10px;
+.editWindow::backdrop{
+    background-color: rgba(15, 23, 42, 0.55);
 }
 
 .editLabel{
@@ -430,8 +434,8 @@
 .editButtonExit{
     color: red;
     position: absolute;
-    top: -2%;
-    right: 0%;
+    top: 12px;
+    right: 12px;
 }
 
 .editImage{
