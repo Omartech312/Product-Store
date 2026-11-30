@@ -1,71 +1,80 @@
-/*Cards*/
-.cardBack{
-    text-align: center;
-    padding: 16px;
-    background-color: var(--surface);
-    color: var(--foreground);
-    border: 1px solid var(--border);
-    position: relative;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(23, 43, 58, 0.05);
-}
-
-.cardImage{
-    display: block;
+/*Page Header*/
+.pageHeader{
     width: 100%;
-    height: 190px;
-    margin: 16px auto;
-    object-fit: contain;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px clamp(16px, 4vw, 48px);
+    margin-bottom: 28px;
+    background-color: var(--surface);
+    border-bottom: 2px solid var(--gold);
+}
+
+.storeImage{
+    width: 45px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.storeName{
+    margin: 0;
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--gold-text);
+}
+
+.pageHeaderNav{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.navButtons{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 45px;
+    padding: 10px 16px;
+    
     border-radius: 8px;
-}
-
-.cardInput{
-    text-align: center;
-    width: 50%;
-}
-
-.cardButton button{
+    color: var(--primary);
+    font-size: .95rem;
+    font-weight: 600;
+    text-decoration: none;
     cursor: pointer;
-    border-radius: 10px;
-    width: 15%;
-    border: 1px solid transparent;
+
+    transition: background-color 150ms ease, color 150ms ease;
 }
 
-.cardSubmitButton{
-    cursor: pointer;
-    display: inline-block;
-    padding: 5px 12px;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    transition: background-color 150ms ease, border-color 150ms ease;
-}
-
-.cardSubmitButton:hover{
+.navButtons:hover{
     background-color: var(--primary-soft);
-    border-color: var(--primary-hover);
+    color: var(--primary-hover);
 }
 
-.cardButtonsPlus:hover{
-    border: 1px solid rgb(107, 176, 107);
-    background-color: rgb(231, 241, 231);
+.navButtons:focus-visible{
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
 }
 
-.cardButtonsMinus:hover{
-    border: 1px solid rgb(164, 99, 99);
-    background-color: rgb(231, 212, 212);
-}
+@media (max-width: 600px){
+    .pageHeader{
+        flex-wrap: wrap;
+    }
 
-.cardRemoveButton{
-    color: rgb(255, 175, 175);
-    position: absolute;
-    top: 1px;
-    right: 4px;
-    cursor: pointer;
-}
+    .pageHeaderNav{
+        width: 100%;
+        margin-left: 0;
+    }
 
-.cardRemoveButton:hover{
-    color: red;
-    font-size: 1.2em;
+    .navButtons{
+        flex: 1;
+    }
 }
 
 /*Products Section*/
@@ -148,7 +157,78 @@
     border-color: var(--primary);
 }
 
-/* Product Related functionalities: Details, Edition and Removal*/
+/*Cards*/
+.cardBack{
+    text-align: center;
+    padding: 16px;
+    background-color: var(--surface);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    position: relative;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(23, 43, 58, 0.05);
+}
+
+.cardImage{
+    display: block;
+    width: 100%;
+    height: 190px;
+    margin: 16px auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.cardInput{
+    text-align: center;
+    width: 50%;
+}
+
+.cardButton button{
+    cursor: pointer;
+    border-radius: 10px;
+    width: 15%;
+    border: 1px solid transparent;
+}
+
+.cardSubmitButton{
+    cursor: pointer;
+    display: inline-block;
+    padding: 5px 12px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.cardSubmitButton:hover{
+    background-color: var(--primary-soft);
+    border-color: var(--primary-hover);
+}
+
+.cardButtonsPlus:hover{
+    border: 1px solid rgb(107, 176, 107);
+    background-color: rgb(231, 241, 231);
+}
+
+.cardButtonsMinus:hover{
+    border: 1px solid rgb(164, 99, 99);
+    background-color: rgb(231, 212, 212);
+}
+
+.cardRemoveButton{
+    color: rgb(255, 175, 175);
+    position: absolute;
+    top: 1px;
+    right: 4px;
+    cursor: pointer;
+}
+
+.cardRemoveButton:hover{
+    color: red;
+    font-size: 1.2em;
+}
+
+/* Product Related functionalities: Details & Edition*/
+/*Details*/
 .productWindow{
     position: fixed;
     inset: 0;
@@ -278,6 +358,7 @@
     }
 }
 
+/*Editing*/
 .editWindow{
     background-color: rgba(205, 204, 200, 0.9);
     text-align: center;
@@ -356,85 +437,6 @@
     padding: 5px;
 }
 
-/*Page Header*/
-.pageHeader{
-    width: 100%;
-    min-height: 80px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 16px clamp(16px, 4vw, 48px);
-    margin-bottom: 28px;
-    background-color: var(--surface);
-    border-bottom: 2px solid var(--gold);
-}
-
-.storeImage{
-    width: 45px;
-    height: 45px;
-    object-fit: cover;
-    border-radius: 50%;
-    flex-shrink: 0;
-}
-
-.storeName{
-    margin: 0;
-    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--gold-text);
-}
-
-.pageHeaderNav{
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-left: auto;
-}
-
-.navButtons{
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 45px;
-    padding: 10px 16px;
-    
-    border-radius: 8px;
-    color: var(--primary);
-    font-size: .95rem;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-
-    transition: background-color 150ms ease, color 150ms ease;
-}
-
-.navButtons:hover{
-    background-color: var(--primary-soft);
-    color: var(--primary-hover);
-}
-
-.navButtons:focus-visible{
-    outline: 3px solid var(--primary);
-    outline-offset: 3px;
-}
-
-@media (max-width: 600px){
-    .pageHeader{
-        flex-wrap: wrap;
-    }
-
-    .pageHeaderNav{
-        width: 100%;
-        margin-left: 0;
-    }
-
-    .navButtons{
-        flex: 1;
-    }
-}
-
 .addProdMessage {
     margin-top: 12px;
     font-size: 1rem;
@@ -469,6 +471,7 @@
     100% { opacity: 0; }
 }
 
+/*Sign Up / Sign In*/
 .signWindow{
     position: relative;
     isolation: isolate;
