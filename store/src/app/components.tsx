@@ -455,9 +455,11 @@ function EditProduct({product, onSave, onCancel}: EditProductProps){
     return(
             <dialog ref={dialogRef} className={styles.editWindow} aria-labelledby="edit-product-title" onCancel={(event) => {
                 event.preventDefault();
-                onCancel();
+                if(!isSubmitting){
+                    onCancel();
+                }
             }}>
-                <button className={styles.editButtonExit} type="button" onClick={onCancel} aria-label="Close product editor">X</button>
+                <button className={styles.editButtonExit} type="button" onClick={onCancel} aria-label="Close product editor" disabled={isSubmitting}>X</button>
                 <h2 id="edit-product-title">Edit Product</h2>
 
                 <form onSubmit={async (event) => {
@@ -491,15 +493,19 @@ function EditProduct({product, onSave, onCancel}: EditProductProps){
                         setIsSubmitting(false);
                     }
                 }}>
-                    <label className={styles.editLabel}>Name:</label><br/>
-                    <input className={styles.editInput} onChange={(event) => setName(event.currentTarget.value)} value={name} type="text" required></input><br />
-                    <label className={styles.editLabel}>Price:</label><br/>
-                    <input className={styles.editInput} onChange={(event) => setPrice(event.currentTarget.value)} value={price} type="number" min="0" step="0.01" required></input><br />
-                    <label className={styles.editLabel}>Description:</label><br/>
-                    <input className={styles.editInputDes} onChange={(event) => setDescription(event.currentTarget.value)} value={description} type="text"></input><br/>
+                    <label className={styles.editLabel} htmlFor="edit-name">Name:</label><br/>
+                    <input className={styles.editInput} id="edit-name" onChange={(event) => setName(event.currentTarget.value)} value={name} type="text" required></input><br />
+
+                    <label className={styles.editLabel} htmlFor="edit-price">Price:</label><br/>
+                    <input className={styles.editInput} id="edit-price" onChange={(event) => setPrice(event.currentTarget.value)} value={price} type="number" min="0" step="0.01" required></input><br />
+                    
+                    <label className={styles.editLabel} htmlFor="edit-description">Description:</label><br/>
+                    <input className={styles.editInputDes} id="edit-description" onChange={(event) => setDescription(event.currentTarget.value)} value={description} type="text" required></input><br/>
+                    
                     <img className={styles.editImage} src={product.image} alt={product.name} />
-                    <label className={styles.editLabel}>Image:</label>
-                    <input className={styles.newProdInputs} type="file" accept="image/*" onChange={(event) => setImageFile(event.currentTarget.files?.[0] ?? null)}></input><br></br>
+                    <label className={styles.editLabel} htmlFor="edit-image">Image:</label>
+                    <input className={styles.newProdInputs} id="edit-image" type="file" accept="image/*" onChange={(event) => setImageFile(event.currentTarget.files?.[0] ?? null)}></input><br></br>
+                
                 <button className={styles.editButton} type="submit" disabled={isSubmitting}>{isSubmitting ? "Saving..." : "Save Changes"}</button>
                 {message && <p role="alert">{message}</p>}
                 </form>
