@@ -434,6 +434,14 @@ function Notification(prop: NotificationProp & {onDismiss: () => void}){
 }
 
 function EditProduct({product, onSave, onCancel}: EditProductProps){
+    const [name, setName] = useState(product.name);
+    const [price, setPrice] = useState((product.priceCents / 100).toFixed(2));
+    const [description, setDescription] = useState(product.description);
+    const [imageFile, setImageFile] = useState<File | null>(null);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [message, setMessage] = useState("");
+    const [imagePreview, setImagePreview] = useState(product.image);
+
     const dialogRef = useRef<HTMLDialogElement>(null);
 
     useEffect(() => {
@@ -445,12 +453,19 @@ function EditProduct({product, onSave, onCancel}: EditProductProps){
         return () => dialog.close();
     }, []);
 
-    const [name, setName] = useState(product.name);
-    const [price, setPrice] = useState((product.priceCents / 100).toFixed(2));
-    const [description, setDescription] = useState(product.description);
-    const [imageFile, setImageFile] = useState<File | null>(null);
-    const [isSubmitting, setIsSubmitting] = useState(false);
-    const [message, setMessage] = useState("");
+    useEffect(() => {
+        if(!imageFile){
+            setImagePreview(product.image);
+            return;
+        }
+        
+        const previewUrl = URL.createObjectURL(imageFile);
+        setImagePreview(previewUrl);
+
+        return () => {
+            URL.revokeObjectURL(previewUrl);
+        };
+    }, [imageFile, product.image]);
 
     return(
             <dialog ref={dialogRef} className={styles.editWindow} aria-labelledby="edit-product-title" onCancel={(event) => {
@@ -502,9 +517,15 @@ function EditProduct({product, onSave, onCancel}: EditProductProps){
                     <label className={styles.editLabel} htmlFor="edit-description">Description:</label>
                     <textarea className={styles.editInputDes} id="edit-description" onChange={(event) => setDescription(event.currentTarget.value)} value={description} rows={5} disabled={isSubmitting} required></textarea>
                     
-                    <img className={styles.editImage} src={product.image} alt={product.name} />
-                    <label className={styles.editLabel} htmlFor="edit-image">Image:</label>
-                    <input className={styles.newProdInputs} id="edit-image" type="file" accept="image/*" onChange={(event) => setImageFile(event.currentTarget.files?.[0] ?? null)} disabled={isSubmitting} ></input>
+                    <div className={styles.editImageSection}>
+                        <img className={styles.editImage} src={imagePreview} alt={`Preview of ${name || product.image}`} />
+
+                        <div className={styles.editImageControls}>
+                            <label className={styles.editLabel} htmlFor="edit-image">Product Image</label>
+                            <input className={styles.editImageInput} id="edit-image" type="file" accept="image/*" onChange={(event) => setImageFile(event.currentTarget.files?.[0] ?? null)} disabled={isSubmitting} aria-describedby="edit-image-help"></input>
+                            <p id="edit-image-help" className={styles.editImageHelp}>Choose a replacement or keep current image</p>
+                        </div>
+                    </div>
                 
                 <button className={styles.editButton} type="submit" disabled={isSubmitting}>{isSubmitting ? "Saving..." : "Save Changes"}</button>
                 {message && <p role="alert">{message}</p>}
