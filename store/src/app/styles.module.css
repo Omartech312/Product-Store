@@ -227,6 +227,32 @@
     font-size: 1.2em;
 }
 
+.cardEditButton{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface);
+    color: var(--primary);
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.cardEditButton:hover{
+    background-color: var(--primary-soft);
+    border-color: var(--primary);
+}
+
+.cardEditButton:focus-visible{
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
 /* Product Related functionalities: Details & Edition*/
 /*Details*/
 .productWindow{
@@ -369,7 +395,6 @@
     width: 90%;
     left: 5%;
     top: 20%
-
 }
 
 .editParent{

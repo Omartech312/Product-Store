@@ -164,7 +164,7 @@ export function Card(prop: CardProps){
     return(
         <div className={styles.cardBack}>
             {isAdmin ? <div>
-            <button type="button" className={styles.editButton} onClick={() => prop.onEditProduct(prop.id)}>Edit</button>
+            <button type="button" className={styles.cardEditButton} onClick={() => prop.onEditProduct(prop.id)}>Edit</button>
             <button type="button" className={styles.cardRemoveButton} onClick={() => prop.onRemoveProduct(prop.id)} aria-label={`Remove ${prop.name}`}>X</button>
             </div> : <div></div>
             }
