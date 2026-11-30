@@ -389,7 +389,7 @@
     position: fixed;
     inset: 0;
     margin: auto;
-    width: min(640px, calc(100%-32px));
+    width: min(640px, calc(100% - 32px));
     max-height: 85dvh;
     padding: 56px 24px 24px;
     overflow-y: auto;
