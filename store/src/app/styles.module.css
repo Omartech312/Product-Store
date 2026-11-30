@@ -406,25 +406,51 @@
     background-color: rgba(15, 23, 42, 0.55);
 }
 
-.editLabel{
-    color: #26C1F4;
-    text-shadow: 1px 1px 1px black;
+.editWindow h2{
+    margin: 0 0 24px;
+    color: var(--foreground);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
 }
 
-.editInput{
-    background-color: grey;
-    margin: 3px;
-    padding: 3px;
-    border-radius: 5px;
+.editLabel{
+    display: block;
+    margin-bottom: 6px;
+    color: var(--foreground);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.editInput, .editInputDes{
+    display: block;
+    width: 100%;
+    margin: 0 0 20px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface);
+    color: var(--foreground);
+
+    font: inherit;
+    text-align: left;
+
+    transition: border-color 150ms ease;
 }
 
 .editInputDes{
-    background-color: grey;
-    margin: 3px;
-    padding: 3px;
-    border-radius: 5px;
-    width: 60%;
-    text-align: center;
+    min-height: 140px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.editInput:hover, .editInputDes:hover{
+    border-color: var(--primary);
+}
+
+.editInput:focus-visible, .editInputDes:focus-visible{
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
 }
 
 .editButton{
