@@ -523,7 +523,7 @@ function EditProduct({product, onSave, onCancel}: EditProductProps){
                         <div className={styles.editImageControls}>
                             <label className={styles.editLabel} htmlFor="edit-image">Product Image</label>
                             <input className={styles.editImageInput} id="edit-image" type="file" accept="image/*" onChange={(event) => setImageFile(event.currentTarget.files?.[0] ?? null)} disabled={isSubmitting} aria-describedby="edit-image-help"></input>
-                            <p id="edit-image-help" className={styles.editImageHelp}>Choose a replacement or keep current image</p>
+                            <p id="edit-image-help" className={styles.editImageDescription}>Choose a replacement or keep current image</p>
                         </div>
                     </div>
                 

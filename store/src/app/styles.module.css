@@ -490,6 +490,45 @@
     min-width: 0;
 }
 
+.editImageInput{
+    display: block;
+    width: 100%;
+    color: var(--foreground);
+    font-size: 0.9rem;
+}
+
+.editImageInput::file-selector-button{
+    margin-right: 12px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface);
+    color: var(--primary);
+    font: inherit;
+    cursor: pointer;
+}
+
+.editImageInput:not(:disabled)::file-selector-button:hover{
+    background-color: var(--primary-soft);
+    border-color: var(--primary);
+}
+
+.editImageInput:focus-visible{
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.editImageInput:disabled{
+    opacity: 0.6;
+}
+
+.editImageDescription{
+    margin-top: 10px;
+    color: #475569;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
 /*New Product Section*/
 .newProdInputsArea{
     text-align: center;
@@ -504,7 +543,6 @@
     border-radius: 3px;
     padding: 5px;
     margin: 3px;
-    
 }
 
 .newProdButton{
