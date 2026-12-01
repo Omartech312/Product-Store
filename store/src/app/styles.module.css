@@ -591,7 +591,7 @@
 }
 
 textarea.newProdInputs{
-    min-width: 140px;
+    min-height: 140px;
     resize: vertical;
     line-height: 1.6;
 }

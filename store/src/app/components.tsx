@@ -195,6 +195,7 @@ export function NewProductsArea({onAddProduct}: NewProductsProps){
 
     const [isSubmitting, setIsSubmitting] = useState(false);
 
+    const imageInputRef = useRef<HTMLInputElement>(null);
     // A form is used to collect the product's information
     // once submitted the data is validated, checking if something is missing. If it is, then the user is informed
     // through a message displayed right below the inputs
@@ -210,11 +211,12 @@ export function NewProductsArea({onAddProduct}: NewProductsProps){
                 event.preventDefault();
 
                 if(isSubmitting) return;
+                setMessage("");
                 setIsSubmitting(true);
 
                 try{
                     if(!name.trim() || !price.trim() || !description.trim() || !imageFile ||
-                    !Number.isFinite(price) || Number(price) < 0 ){
+                    !Number.isFinite(Number(price)) || Number(price) < 0 ){
                         setMessage("Error uploading new product");
                         return;
                     }
@@ -230,8 +232,12 @@ export function NewProductsArea({onAddProduct}: NewProductsProps){
                     setName("");
                     setPrice("");
                     setDescription("");
-                    setImageFile(null);
                     setMessage(`New Product: ${name} was Successfully added!`);
+
+                    setImageFile(null);
+                    if(imageInputRef.current){
+                        imageInputRef.current.value = "";
+                    }
         
                 }
                 catch(error){
@@ -252,7 +258,7 @@ export function NewProductsArea({onAddProduct}: NewProductsProps){
             <textarea id="new-product-description" className={styles.newProdInputs} value={description} rows={5} placeholder="Describe this product" onChange={(event) => setDescription(event.currentTarget.value)} disabled={isSubmitting} required></textarea>
 
             <label className={styles.editLabel} htmlFor="new-product-image">Product Image</label>
-            <input id="new-product-image" className={styles.newProdInputs} type="file" accept="image/*" onChange={(event) => setImageFile(event.currentTarget.files?.[0] ?? null)} disabled={isSubmitting} required></input>
+            <input id="new-product-image" ref={imageInputRef} className={styles.newProdInputs} type="file" accept="image/*" onChange={(event) => setImageFile(event.currentTarget.files?.[0] ?? null)} disabled={isSubmitting} required></input>
             
             <button disabled={isSubmitting} className={`${styles.newProdButton}`} type="submit">{isSubmitting ? "Adding..." : "Add Product"}</button>
             </form>
