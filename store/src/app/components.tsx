@@ -306,8 +306,13 @@ export function ProductManagement({ products: databaseProducts, }: ProductManage
     async function saveProduct(product: EditProductDetails){
         const updatedProd = await editProduct(product);
 
-        setProducts(prevProducts => prevProducts.map(prod =>
-            prod.id === updatedProd.id ? updatedProd : prod
+        setProducts(prevProducts => prevProducts.map(prod => {
+            if(prod.id !== updatedProd.id) return prod;
+            return {
+                ...updatedProd,
+                image: product.image ? `${updatedProd.image}?v=${crypto.randomUUID()}` : prod.image
+            };
+        }
         ));
 
         setEditProd(null);
