@@ -362,6 +362,21 @@ export function ProductManagement({ products: databaseProducts, }: ProductManage
     return(
         <>
             <Header onSwapWindow={swapWindow} state={check}></Header>
+            <button type="button" className={styles.navButtons} onClick={async () => {
+                try{
+                    const {error} = await authClient.signOut();
+
+                    if(error){
+                        console.log("Couldnt log out, try again");
+                        return;
+                    }
+
+                    window.location.assign("/");
+                }
+                catch{
+                    window.alert("Couldnt log out, try again")
+                }
+            }}>Log out</button>
             {notification && (<Notification key={notification.id} message={notification.message} positive={notification.positive} onDismiss={() => setNotification(null)}></Notification>)}
             {!check && editProd !== null && (<EditProduct key={editProd.id} product={editProd} onSave={saveProduct} onCancel={() => setEditProd(null)}></EditProduct>)}
             {check ? <div>
@@ -392,14 +407,17 @@ export function ProductManagement({ products: databaseProducts, }: ProductManage
     And a boolean to decide whether to print a button with "List of Products" or "Add new product"
     */
 export function Header(prop: SwapindowProp){
+    const {data: session, isPending} = authClient.useSession();
+    const isAdmin = !isPending && session?.user.role === "admin";
+
     return(
         <header className={styles.pageHeader}>
             <img alt="" className={styles.storeImage} src='/images/missing.avif'></img>
             <h1 className={styles.storeName}>Store Name</h1>
             <nav className={styles.pageHeaderNav}>
                 {prop.state ? 
-                <button onClick={prop.onSwapWindow} className={styles.navButtons}>List of Products</button> :
-                <button onClick={prop.onSwapWindow} className={styles.navButtons}>Add new Product</button>}
+                (<button onClick={prop.onSwapWindow} className={styles.navButtons}>List of Products</button>) :
+                isAdmin ? (<button onClick={prop.onSwapWindow} className={styles.navButtons}>Add new Product</button>}) : null
                 <Link className={styles.navButtons} href="/sign-up">Sign up / Log in</Link>
             </nav>
         </header>
