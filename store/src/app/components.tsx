@@ -188,7 +188,7 @@ export function NewProductsArea({onAddProduct}: NewProductsProps){
     // useStates are react hooks that trigger a rerender when their setter function is used.
     // In this case Im using them as variables to hold the data of the new products
     const [name, setName] = useState("");
-    const [price, setPrice] = useState(0);
+    const [price, setPrice] = useState("");
     const [description, setDescription] = useState("");
     const [imageFile, setImageFile] = useState<File | null>(null);
     const [message, setMessage] = useState("");
@@ -213,22 +213,22 @@ export function NewProductsArea({onAddProduct}: NewProductsProps){
                 setIsSubmitting(true);
 
                 try{
-                    if(!name.trim() || !description.trim() || !imageFile ||
-                    !Number.isFinite(price) || price < 0 ){
+                    if(!name.trim() || !price.trim() || !description.trim() || !imageFile ||
+                    !Number.isFinite(price) || Number(price) < 0 ){
                         setMessage("Error uploading new product");
                         return;
                     }
 
                     await onAddProduct({
                         name:name.trim(),
-                        priceCents: Math.round(price * 100),
+                        priceCents: Math.round(Number(price) * 100),
                         description: description.trim(),
                         image: imageFile
                     });
 
                     // Clearing inputs for next products
                     setName("");
-                    setPrice(0);
+                    setPrice("");
                     setDescription("");
                     setImageFile(null);
                     setMessage(`New Product: ${name} was Successfully added!`);
@@ -246,7 +246,7 @@ export function NewProductsArea({onAddProduct}: NewProductsProps){
             <input id="new-product-name" value={name} className={styles.newProdInputs} type="text" placeholder="Greek yogurt" onChange={(event) => setName(event.currentTarget.value)} disabled={isSubmitting} required></input>
             
             <label className={styles.editLabel} htmlFor="new-product-price">Price ($)</label>
-            <input id="new-product-price" min="0" step={0.01} value={price} className={styles.newProdInputs} type="number" placeholder="price" onChange={(event) => setPrice(Number(event.currentTarget.value))} disabled={isSubmitting} required></input>
+            <input id="new-product-price" min="0" step={0.01} value={price} className={styles.newProdInputs} type="number" placeholder="price" onChange={(event) => setPrice((event.currentTarget.value))} disabled={isSubmitting} required></input>
             
             <label className={styles.editLabel} htmlFor="new-product-description">Description</label>
             <textarea id="new-product-description" className={styles.newProdInputs} value={description} rows={5} placeholder="Describe this product" onChange={(event) => setDescription(event.currentTarget.value)} disabled={isSubmitting} required></textarea>
