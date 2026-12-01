@@ -529,20 +529,71 @@
     line-height: 1.5;
 }
 
+.editButton{
+    display: block;
+    margin: 24px 0 0 auto;
+    min-height: 44px;
+    padding: 10px 20px;
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    background-color: var(--primary);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.editButton:hover:not(:disabled){
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.editButton:focus-visible{
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.editButton:disabled{
+    opacity: 0.6;
+    cursor: wait;
+}
+
 /*New Product Section*/
 .newProdInputsArea{
-    text-align: center;
-    border: 1px solid white;
-    padding: 10px;
-    background-color: rgb(54, 54, 54);
-    opacity: .7;
+    width: min(640px, calc(100% - 32px));
+    margin: 0 auto 40px;
+    padding: 24px;
+    background-color: var(--surface);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(23, 43, 58, 0.06);
+    text-align: left;
 }
 
 .newProdInputs{
-    border: 1px double white;
-    border-radius: 3px;
-    padding: 5px;
-    margin: 3px;
+    display: block;
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface);
+    color: var(--foreground);
+    font: inherit;
+}
+
+.newProdInputs:focus-visible{
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+textarea.newProdInputs{
+    min-width: 140px;
+    resize: vertical;
+    line-height: 1.6;
 }
 
 .newProdButton{

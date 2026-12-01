@@ -242,11 +242,19 @@ export function NewProductsArea({onAddProduct}: NewProductsProps){
                     setIsSubmitting(false);
                 }
             }}>
-            <input value={name} className={styles.newProdInputs} type="text" placeholder="name" onChange={(event) => setName(event.currentTarget.value)}></input><br></br>
-            <input min="0" step={0.01} value={price} className={styles.newProdInputs} type="number" placeholder="price" onChange={(event) => setPrice(Number(event.currentTarget.value))}></input><br></br>
-            <input value={description} className={styles.newProdInputs} type="text" placeholder="description" onChange={(event) => setDescription(event.currentTarget.value)}></input><br></br>
-            <input className={styles.newProdInputs} type="file" accept="image/*" onChange={(event) => setImageFile(event.currentTarget.files?.[0] ?? null)}></input><br></br>
-            <button disabled={isSubmitting} className={`${styles.newProdButton}`} type="submit">Submit</button>
+            <label className={styles.editLabel} htmlFor="new-product-name">Product name</label>
+            <input id="new-product-name" value={name} className={styles.newProdInputs} type="text" placeholder="Greek yogurt" onChange={(event) => setName(event.currentTarget.value)} disabled={isSubmitting} required></input>
+            
+            <label className={styles.editLabel} htmlFor="new-product-price">Price ($)</label>
+            <input id="new-product-price" min="0" step={0.01} value={price} className={styles.newProdInputs} type="number" placeholder="price" onChange={(event) => setPrice(Number(event.currentTarget.value))} disabled={isSubmitting} required></input>
+            
+            <label className={styles.editLabel} htmlFor="new-product-description">Description</label>
+            <textarea id="new-product-description" className={styles.newProdInputs} value={description} rows={5} placeholder="Describe this product" onChange={(event) => setDescription(event.currentTarget.value)} disabled={isSubmitting} required></textarea>
+
+            <label className={styles.editLabel} htmlFor="new-product-image">Product Image</label>
+            <input id="new-product-image" className={styles.newProdInputs} type="file" accept="image/*" onChange={(event) => setImageFile(event.currentTarget.files?.[0] ?? null)} disabled={isSubmitting} required></input>
+            
+            <button disabled={isSubmitting} className={`${styles.newProdButton}`} type="submit">{isSubmitting ? "Adding..." : "Add Product"}</button>
             </form>
             <p className={styles.addProdMessage}>{message}</p>
         </div>
@@ -351,8 +359,8 @@ export function ProductManagement({ products: databaseProducts, }: ProductManage
             {notification && (<Notification key={notification.id} message={notification.message} positive={notification.positive} onDismiss={() => setNotification(null)}></Notification>)}
             {!check && editProd !== null && (<EditProduct key={editProd.id} product={editProd} onSave={saveProduct} onCancel={() => setEditProd(null)}></EditProduct>)}
             {check ? <div>
-            <h2 className={styles.prodSecHead}>Add New Products:</h2>
-            <NewProductsArea onAddProduct={addProduct}/>
+            {isAdmin && <h2 className={styles.prodSecHead}>Add New Products:</h2>}
+            {isAdmin && <NewProductsArea onAddProduct={addProduct}/>}
             </div> 
             : 
             <div>
