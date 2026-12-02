@@ -394,11 +394,43 @@ export function ProductManagement({ products: databaseProducts, }: ProductManage
 export function Header(prop: SwapindowProp){
     const [accountOpen, setAccountOpen] = useState(false);
 
+    const accountRef = useRef<HTMLDivElement>(null);
+    const accountButtonRef = useRef<HTMLButtonElement>(null);
+
     const {data: session, isPending} = authClient.useSession();
     const isAdmin = !isPending && session?.user.role === "admin";
 
     // displays either the first character of the user or ? on the profile button
     const initial = session?.user.name?.trim().charAt(0).toUpperCase() || "?";
+
+    useEffect(() => {
+        // if the account dropdown is not open auto returns
+        if(!accountOpen) return;
+
+        //Otherwise is open detects if the escape key is pressed or the user clicks outside of the account drop area
+        // if so closes it
+        function handleOutsideClick(event: PointerEvent){
+            if(event.target instanceof Node && !accountRef.current?.contains(event.target)){
+                setAccountOpen(false);
+            }
+        }
+
+        function handleEscape(event: KeyboardEvent){
+            if(event.key === "Escape"){
+                setAccountOpen(false);
+                accountButtonRef.current?.focus();
+            }
+        }
+
+        document.addEventListener("pointerdown", handleOutsideClick);
+        document.addEventListener("keydown", handleEscape);
+
+        return () => {
+            document.removeEventListener("pointerdown", handleOutsideClick);
+            document.removeEventListener("keydown", handleEscape);
+        };
+    }, [accountOpen]);
+
     return(
         <header className={styles.pageHeader}>
             <img alt="" className={styles.storeImage} src='/images/missing.avif'></img>
@@ -408,8 +440,8 @@ export function Header(prop: SwapindowProp){
                 <button onClick={prop.onSwapWindow} className={styles.navButtons}>List of Products</button>) : isAdmin ? (
                 <button onClick={prop.onSwapWindow} className={styles.navButtons}>Add new Product</button>) : null}
                 
-                <div className={styles.accountArea}>
-                    <button type="button" className={styles.accountButton} disabled={isPending} aria-label={isPending ? "Loading account" : session ? `Account for ${session.user.name}` : "Account"} aria-expanded={accountOpen} aria-controls="account-dropdown" onClick={() => setAccountOpen(open => !open)}>{isPending ? "..." : session ? initial : "?"}</button>
+                <div ref={accountRef} className={styles.accountArea} onBlur={(event) => {if(!event.currentTarget.contains(event.relatedTarget)){setAccountOpen(false);}}}>
+                    <button type="button" ref={accountButtonRef} className={styles.accountButton} disabled={isPending} aria-label={isPending ? "Loading account" : session ? `Account for ${session.user.name}` : "Account"} aria-expanded={accountOpen} aria-controls="account-dropdown" onClick={() => setAccountOpen(open => !open)}>{isPending ? "..." : session ? initial : "?"}</button>
                     <div id="account-dropdown" className={styles.accountDropdown} hidden={!accountOpen}>
                         {isPending ? ( <p role="status">Loading account...</p>) 
                         : session ? 
