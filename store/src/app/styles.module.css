@@ -107,6 +107,58 @@
     cursor: wait;
 }
 
+.accountArea{
+    position: relative;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.accountDropdown{
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 20;
+    width: 240px;
+    max-width: calc(100vw - 32px);
+    padding: 8px;
+    background-color: var(--surface);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(23, 43, 58, 0.15);
+}
+
+.accountName{
+    margin: 0 0 8px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.accountAction{
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background-color: transparent;
+    color: var(--primary);
+    text-align: left;
+    text-decoration: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+.accountAction:hover{
+    background-color: var(--primary-soft);
+}
+
+.accountAction:focus-visible{
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
 /*Products Section*/
 .productsDiv{
     display: grid;
