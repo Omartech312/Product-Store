@@ -415,12 +415,12 @@ export function Header(prop: SwapindowProp){
                         : session ? 
                         (<>
                             <p className={styles.accountName}>{session.user.name}</p>
-                            <button type="button" className={styles.navButtons} onClick={async () => {
+                            <button type="button" className={styles.accountAction} onClick={async () => {
                                 try{
                                     const {error} = await authClient.signOut();
 
                                     if(error){
-                                        console.log("Couldnt log out, try again");
+                                        window.alert("Couldnt log out, try again")
                                         return;
                                     }
 
@@ -431,7 +431,7 @@ export function Header(prop: SwapindowProp){
                                 }
                             }}>Log out</button>
                         </>) 
-                        : (<Link className={styles.navButtons} href="/sign-up" onClick={() => setAccountOpen(false)}>Sign up / Log in</Link>)}
+                        : (<Link className={styles.accountAction} href="/sign-up" onClick={() => setAccountOpen(false)}>Sign up / Log in</Link>)}
                     </div>
                 </div>
             </nav>
