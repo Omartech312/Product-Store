@@ -362,21 +362,6 @@ export function ProductManagement({ products: databaseProducts, }: ProductManage
     return(
         <>
             <Header onSwapWindow={swapWindow} state={check}></Header>
-            <button type="button" className={styles.navButtons} onClick={async () => {
-                try{
-                    const {error} = await authClient.signOut();
-
-                    if(error){
-                        console.log("Couldnt log out, try again");
-                        return;
-                    }
-
-                    window.location.assign("/");
-                }
-                catch{
-                    window.alert("Couldnt log out, try again")
-                }
-            }}>Log out</button>
             {notification && (<Notification key={notification.id} message={notification.message} positive={notification.positive} onDismiss={() => setNotification(null)}></Notification>)}
             {!check && editProd !== null && (<EditProduct key={editProd.id} product={editProd} onSave={saveProduct} onCancel={() => setEditProd(null)}></EditProduct>)}
             {check ? <div>
@@ -407,6 +392,8 @@ export function ProductManagement({ products: databaseProducts, }: ProductManage
     And a boolean to decide whether to print a button with "List of Products" or "Add new product"
     */
 export function Header(prop: SwapindowProp){
+    const [accountOpen, setAccountOpen] = useState(false);
+
     const {data: session, isPending} = authClient.useSession();
     const isAdmin = !isPending && session?.user.role === "admin";
 
@@ -420,8 +407,33 @@ export function Header(prop: SwapindowProp){
                 {prop.state ? (
                 <button onClick={prop.onSwapWindow} className={styles.navButtons}>List of Products</button>) : isAdmin ? (
                 <button onClick={prop.onSwapWindow} className={styles.navButtons}>Add new Product</button>) : null}
-                <Link className={styles.navButtons} href="/sign-up">Sign up / Log in</Link>
-                <button type="button" className={styles.accountButton} disabled={isPending} aria-label={isPending ? "Loading account" : session ? `Account for ${session.user.name}` : "Account"}>{isPending ? "..." : session ? initial : "?"}</button>
+                
+                <div className={styles.accountArea}>
+                    <button type="button" className={styles.accountButton} disabled={isPending} aria-label={isPending ? "Loading account" : session ? `Account for ${session.user.name}` : "Account"} aria-expanded={accountOpen} aria-controls="account-dropdown" onClick={() => setAccountOpen(open => !open)}>{isPending ? "..." : session ? initial : "?"}</button>
+                    <div id="account-dropdown" className={styles.accountDropdown} hidden={!accountOpen}>
+                        {isPending ? ( <p role="status">Loading account...</p>) 
+                        : session ? 
+                        (<>
+                            <p className={styles.accountName}>{session.user.name}</p>
+                            <button type="button" className={styles.navButtons} onClick={async () => {
+                                try{
+                                    const {error} = await authClient.signOut();
+
+                                    if(error){
+                                        console.log("Couldnt log out, try again");
+                                        return;
+                                    }
+
+                                    window.location.assign("/");
+                                }
+                                catch{
+                                    window.alert("Couldnt log out, try again")
+                                }
+                            }}>Log out</button>
+                        </>) 
+                        : (<Link className={styles.navButtons} href="/sign-up" onClick={() => setAccountOpen(false)}>Sign up / Log in</Link>)}
+                    </div>
+                </div>
             </nav>
         </header>
     );
