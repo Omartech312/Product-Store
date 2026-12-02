@@ -410,15 +410,18 @@ export function Header(prop: SwapindowProp){
     const {data: session, isPending} = authClient.useSession();
     const isAdmin = !isPending && session?.user.role === "admin";
 
+    // displays either the first character of the user or ? on the profile button
+    const initial = session?.user.name?.trim().charAt(0).toUpperCase() || "?";
     return(
         <header className={styles.pageHeader}>
             <img alt="" className={styles.storeImage} src='/images/missing.avif'></img>
             <h1 className={styles.storeName}>Store Name</h1>
             <nav className={styles.pageHeaderNav}>
-                {prop.state ? 
-                (<button onClick={prop.onSwapWindow} className={styles.navButtons}>List of Products</button>) :
-                isAdmin ? (<button onClick={prop.onSwapWindow} className={styles.navButtons}>Add new Product</button>}) : null
+                {prop.state ? (
+                <button onClick={prop.onSwapWindow} className={styles.navButtons}>List of Products</button>) : isAdmin ? (
+                <button onClick={prop.onSwapWindow} className={styles.navButtons}>Add new Product</button>) : null}
                 <Link className={styles.navButtons} href="/sign-up">Sign up / Log in</Link>
+                <button type="button" className={styles.accountButton} disabled={isPending} aria-label={isPending ? "Loading account" : session ? `Account for ${session.user.name}` : "Account"}>{isPending ? "..." : session ? initial : "?"}</button>
             </nav>
         </header>
     );
