@@ -1,0 +1,58 @@
+.accountPage{
+    width: min(760px, calc(100% - 32px));
+    margin: 32px auto 48px;
+}
+
+.backLink{
+    display: inline-flex;
+    align-items: center;
+    min-height: 45px;
+    margin-bottom: 20px;
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.backLink:hover{
+    text-decoration: underline;
+}
+
+.backLink:focus-visible{
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.pageTitle{
+    margin-bottom: 8px;
+    color: var(--foreground);
+    font: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 700;
+}
+
+.pageDescription{
+    margin-bottom: 28px;
+    color: #475569;
+    line-height: 1.6;
+}
+
+.settingsSection{
+    margin-bottom: 24px;
+    padding: 24px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    border-radius: 12px;
+}
+
+.settingsSection h2{
+    margin-bottom: 8px;
+    color: var(--foreground);
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.settingsSection p{
+    color: #475569;
+    line-height: 1.6;
+}

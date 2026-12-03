@@ -11,7 +11,13 @@ export default function AccountPage(){
             <p className={styles.pageDescription}>Manage your profile and account security.</p>
 
             <section className={styles.settingsSection} aria-labelledby="profile-heading">
+                <h2 id="profile-heading">Profile</h2>
+                <p> Name and Email</p>
+            </section>
 
+            <section>
+                <h2 id="security-heading">Security</h2>
+                <p>Manage password</p>
             </section>
         </main>
     );
