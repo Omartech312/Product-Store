@@ -1,24 +1,45 @@
+"use client";
+
 import styles from "./account.module.css";
 import Link from "next/link";
+import {authClient} from "../lib/auth-client";
 
-export default function AccountPage(){
-    
-    return(
-        <main className={styles.AccountPage}>
-            <Link href="/" className={styles.backLink}>← Back to Main Page</Link>
-            
-            <h1 className={styles.pageTitle}>Account Setting</h1>
-            <p className={styles.pageDescription}>Manage your profile and account security.</p>
+export default function AccountPage() {
+    return (
+        <main className={styles.accountPage}>
+            <Link href="/" className={styles.backLink}>
+                ← Back to products
+            </Link>
 
-            <section className={styles.settingsSection} aria-labelledby="profile-heading">
-                <h2 id="profile-heading">Profile</h2>
-                <p> Name and Email</p>
-            </section>
+            <h1 className={styles.pageTitle}>Account settings</h1>
+            <p className={styles.pageDescription}>
+                Manage your profile and account security.
+            </p>
 
-            <section>
-                <h2 id="security-heading">Security</h2>
-                <p>Manage password</p>
-            </section>
+            <AccountContent />
         </main>
     );
+}
+
+function AccountContent(){
+    const { data: session, isPending, error } = authClient.useSession();
+
+    if(isPending){
+        return <p role="status">Loading your account...</p>
+    }
+
+    if(error){
+        return(
+            <p role="alert">Couldnt load your account. Please refresh and retry.</p>
+        )
+    }
+
+    if(!session){
+        return(
+            <section className={styles.settingsSection}>
+                <h2>Log in to view your account</h2>
+                <Link href="/sign-up" className={styles.accountLink}>Sign up / Log in</Link>
+            </section>
+        )
+    }
 }
