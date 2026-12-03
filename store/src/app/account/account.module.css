@@ -26,7 +26,7 @@
 .pageTitle{
     margin-bottom: 8px;
     color: var(--foreground);
-    font: clamp(1.75rem, 4vw, 2.25rem);
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
     font-weight: 700;
 }
 
@@ -55,4 +55,13 @@
 .settingsSection p{
     color: #475569;
     line-height: 1.6;
+}
+
+.profileDetails{
+    margin-top: 16px;
+}
+
+.profileRow{
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
 }

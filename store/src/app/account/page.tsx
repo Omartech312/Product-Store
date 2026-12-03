@@ -42,4 +42,29 @@ function AccountContent(){
             </section>
         )
     }
+
+    return(
+        <>
+        <section className={styles.settingsSection} aria-labelledby="profile-heading">
+            <h2 id="profile-heading">Profile</h2>
+
+            <dl className={styles.profileDetails}>
+                <div className={styles.profileRow}>
+                    <dt>Name</dt>
+                    <dd>{session.user.name}</dd>
+                </div>
+
+                <div className={styles.profileRow}>
+                    <dt>Email</dt>
+                    <dd>{session.user.email}</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section className={styles.settingsSection} aria-labelledby="security-heading">
+            <h2 id="security-heading">Security</h2>
+            <p>Manage your password here.</p>
+        </section>
+    </>
+    )
 }
