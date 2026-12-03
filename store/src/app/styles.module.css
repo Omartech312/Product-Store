@@ -150,13 +150,26 @@
     cursor: pointer;
 }
 
-.accountAction:hover{
+.accountAction:hover:not(:disabled){
     background-color: var(--primary-soft);
 }
 
 .accountAction:focus-visible{
     outline: 2px solid var(--primary);
     outline-offset: 3px;
+}
+
+.accountAction:disabled{
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.accountError{
+    margin-top: 8px;
+    padding: 10px 12px;
+    color: #b91c1c;
+    font-size: 0.9rem;
+    line-height: 1.5;
 }
 
 /*Products Section*/
