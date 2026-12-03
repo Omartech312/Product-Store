@@ -393,6 +393,8 @@ export function ProductManagement({ products: databaseProducts, }: ProductManage
     */
 export function Header(prop: SwapindowProp){
     const [accountOpen, setAccountOpen] = useState(false);
+    const [isSigningOut, setIsSigningOut] = useState(false);
+    const [accountError, setAccountError] = useState("");
 
     const accountRef = useRef<HTMLDivElement>(null);
     const accountButtonRef = useRef<HTMLButtonElement>(null);
@@ -402,6 +404,30 @@ export function Header(prop: SwapindowProp){
 
     // displays either the first character of the user or ? on the profile button
     const initial = session?.user.name?.trim().charAt(0).toUpperCase() || "?";
+
+    async function handleLogout(){
+        if(isSigningOut) return;
+
+        setIsSigningOut(true);
+        setAccountError("");
+
+        try{
+            const {error} = await authClient.signOut();
+
+            if(error){
+                setAccountError("Couldnt log out. try again");
+                return;
+            }
+
+            window.location.assign("/");
+        }
+        catch{
+            setAccountError("Could not log out. Try again.");
+        }
+        finally{
+            setIsSigningOut(false);
+        }
+    }
 
     useEffect(() => {
         // if the account dropdown is not open auto returns
@@ -447,21 +473,7 @@ export function Header(prop: SwapindowProp){
                         : session ? 
                         (<>
                             <p className={styles.accountName}>{session.user.name}</p>
-                            <button type="button" className={styles.accountAction} onClick={async () => {
-                                try{
-                                    const {error} = await authClient.signOut();
-
-                                    if(error){
-                                        window.alert("Couldnt log out, try again")
-                                        return;
-                                    }
-
-                                    window.location.assign("/");
-                                }
-                                catch{
-                                    window.alert("Couldnt log out, try again")
-                                }
-                            }}>Log out</button>
+                            <button type="button" className={styles.accountAction} onClick={handleLogout}>Log out</button>
                         </>) 
                         : (<Link className={styles.accountAction} href="/sign-up" onClick={() => setAccountOpen(false)}>Sign up / Log in</Link>)}
                     </div>
