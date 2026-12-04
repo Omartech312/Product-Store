@@ -3,6 +3,7 @@
 import styles from "./account.module.css";
 import Link from "next/link";
 import {authClient} from "../lib/auth-client";
+import {useState} from "react";
 
 export default function AccountPage() {
     return (
@@ -51,7 +52,7 @@ function AccountContent(){
             <dl className={styles.profileDetails}>
                 <div className={styles.profileRow}>
                     <dt>Name</dt>
-                    <dd>{session.user.name}</dd>
+                    <ChangeName currentName={session.user.name} />
                 </div>
 
                 <div className={styles.profileRow}>
@@ -67,4 +68,32 @@ function AccountContent(){
         </section>
     </>
     )
+}
+
+function ChangeName({ currentName }: { currentName: string}){
+    const [isEditing, setIsEditing] = useState(false);
+    const [name, setName] = useState(currentName);
+
+    if(!isEditing){
+        return(
+            <div className={styles.nameDisplay}>
+                <span>{currentName}</span>
+
+                <button type="button" className={styles.secondaryButton} onClick={() => {setName(currentName); setIsEditing(true);}}>Change Name</button>
+            </div>
+        );
+    }
+
+    return(
+        <form className={styles.nameForm} onSubmit={(event) => event.preventDefault()}>
+            <label htmlFor="account-name">New name: </label>
+            <input id="account-name" className={styles.accountInput} value={name} onChange={(event) => setName(event.currentTarget.value)} autoComplete="name" autoFocus required></input>
+            
+            <p className={styles.formHelp}>...</p>
+
+            <div className={styles.formActions}>
+                <button type="button" className={styles.secondaryButton} onClick={() => {setName(currentName); setIsEditing(false);}}>Cancel</button>
+            </div>
+        </form>
+    );
 }

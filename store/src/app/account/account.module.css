@@ -99,3 +99,16 @@
         gap: 6px;
     }
 }
+
+.nameDisplay{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.nameDisplay span{
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
