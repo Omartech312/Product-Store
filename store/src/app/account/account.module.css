@@ -64,4 +64,38 @@
 .profileRow{
     display: grid;
     grid-template-columns: 100px minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px 0;
+}
+
+.profileRow + .profileRow{
+    border-top: 1px solid var(--border);
+}
+
+.profileRow dt{
+    font-weight: 600;
+}
+
+.profileRow dd{
+    margin: 0;
+    color: #475569;
+    overflow-wrap: anywhere;
+}
+
+.accountLink{
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.accountLink:focus-visible{
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px){
+    .profileRow{
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
 }
