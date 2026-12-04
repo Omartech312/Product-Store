@@ -112,3 +112,55 @@
     min-width: 0;
     overflow-wrap: anywhere;
 }
+
+.secondaryButton{
+    min-height: 45px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface);
+    color: var(--primary);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.secondaryButton:hover{
+    background-color: var(--primary-soft);
+    border-color: var(--primary);
+}
+
+.nameForm label{
+    display: block;
+    margin-bottom: 6px;
+    color: var(--foreground);
+    font-weight: 600;
+}
+
+.accountInput{
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface);
+    color: var(--foreground);
+    font: inherit;
+}
+
+.secondaryButton:focus-visible, .accountInput:focus-visible{
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.formHelp{
+    margin-top: 8px;
+    font-size: 0.85rem;
+}
+
+.formActions{
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 16px;
+}
