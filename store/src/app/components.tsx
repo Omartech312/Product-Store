@@ -473,7 +473,8 @@ export function Header(prop: SwapindowProp){
                         : session ? 
                         (<>
                             <p className={styles.accountName}>{session.user.name}</p>
-                            <button type="button" className={styles.accountAction} onClick={handleLogout}>{isSigningOut ? "Logging out..." : "Log out"}</button>
+                            <Link href="/account" className={styles.accountAction} onClick={() => setAccountOpen(false)} >Account Settings</Link>
+                            <button type="button" className={styles.accountAction} onClick={handleLogout} disabled={isSigningOut}>{isSigningOut ? "Logging out..." : "Log out"}</button>
                         </>) 
                         : (<Link className={styles.accountAction} href="/sign-up" onClick={() => setAccountOpen(false)}>Sign up / Log in</Link>)}
                         {accountError && (<p className={styles.accountError} role="alert">{accountError}</p>)}
