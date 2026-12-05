@@ -9,9 +9,7 @@
  - PostgreSQL as the Database
  - pgAdmin 4 to manually interact with DB
  - Node.js to power the server-side application
- 
- Integrating:
- - Better Auth
+ - Better Auth to facilitate authentication
  
  Possible additions:
  - Prisma
@@ -30,3 +28,10 @@
  - Create Accounts
  - Allow actions based on permission level
  - Store Accounts in Database
+ - Modify Username, Email and Password
+
+### Shopping Card
+ - Add products card
+ - Keep track of previously added products
+ - Calculate total price
+ - Proceed to checkout
